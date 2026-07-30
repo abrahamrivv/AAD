@@ -42,3 +42,6 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# apps script con IDs reales (no se sube al repo publico)
+apps-script/Codigo.local.gs
