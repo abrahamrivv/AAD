@@ -9,7 +9,7 @@ export default async function Gracias({searchParams}:{searchParams:Promise<{foli
     <p>El equipo revisará la información y las fotografías. Después te contactará por WhatsApp o correo para confirmar el siguiente paso.</p>
     {/* TODO(Digitalizados): confirmar el plazo real de respuesta antes de publicar. */}
     <p className="notice">Tiempo de respuesta: pendiente de confirmación por Digitalizados.</p>
-    <div className="share"><span>Comparte la iniciativa</span><a href={`https://wa.me/?text=${encodeURIComponent("Adopta un árbol con Digitalizados: https://adopta.digitalizados.co")}`}>Compartir por WhatsApp</a></div>
+    <div className="share"><span>Comparte la iniciativa</span><a href={`https://wa.me/?text=${encodeURIComponent("Adopta un árbol con Digitalizados: https://arbol.digitalizados.co")}`}>Compartir por WhatsApp</a></div>
     <a href="/" className="secondary-link">Volver al inicio</a>
   </main>;
 }

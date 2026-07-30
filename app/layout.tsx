@@ -6,7 +6,7 @@ const display = Geist({ variable:"--font-display", subsets:["latin"] });
 const mono = Geist_Mono({ variable:"--font-mono", subsets:["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://adopta.digitalizados.co"),
+  metadataBase: new URL("https://arbol.digitalizados.co"),
   title: "Adopta un árbol con Digitalizados",
   description: "Digitalizados planta un árbol en tu casa en Monterrey. Tú lo adoptas y lo cuidas.",
   icons: { icon:"/digitalizados-logo.png", shortcut:"/digitalizados-logo.png" },

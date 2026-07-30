@@ -14,6 +14,45 @@ const DRIVE_FOLDER_ID = "REEMPLAZAR_CON_ID_DE_CARPETA";
 const CORREO_EQUIPO = "REEMPLAZAR@digitalizados.co";
 const ENVIAR_CORREOS = false;
 
+const ENCABEZADOS = [
+  "Folio", "Fecha y hora", "Nombre completo", "WhatsApp", "Correo electrónico",
+  "Dirección y colonia", "Situación de la vivienda", "Detalle \"otra situación\"",
+  "Tiene espacio de tierra", "Largo (m)", "Ancho (m)", "Área estimada (m²)",
+  "Instalaciones cercanas", "Detalle de instalaciones",
+  "Distancia a bardas y construcciones", "Enlaces a fotografías", "Carpeta de Drive",
+  "Acceso a agua y compromiso de riego", "Motivación", "Acepta visita de validación",
+  "Autorización de imagen", "Acepta aviso de privacidad", "Estatus", "Notas internas"
+];
+
+/**
+ * Ejecuta esta función UNA VEZ desde el editor de Apps Script.
+ * Crea la pestaña, escribe los encabezados y verifica el acceso a Drive.
+ */
+function configurarHoja() {
+  const libro = SpreadsheetApp.openById(SHEET_ID);
+  let hoja = libro.getSheetByName(NOMBRE_HOJA);
+  if (!hoja) {
+    const primera = libro.getSheets()[0];
+    if (libro.getSheets().length === 1 && primera.getLastRow() === 0) {
+      primera.setName(NOMBRE_HOJA);
+      hoja = primera;
+    } else {
+      hoja = libro.insertSheet(NOMBRE_HOJA);
+    }
+  }
+  hoja.getRange(1, 1, 1, ENCABEZADOS.length).setValues([ENCABEZADOS]).setFontWeight("bold");
+  hoja.setFrozenRows(1);
+  hoja.autoResizeColumns(1, ENCABEZADOS.length);
+  const carpeta = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+  Logger.log("Hoja lista: " + hoja.getName() + " | Carpeta: " + carpeta.getName());
+  return "OK";
+}
+
+/** Permite comprobar en el navegador que la implementación responde. */
+function doGet() {
+  return respuesta_({ ok: true, servicio: "Adopta un árbol", metodo: "Usa POST para enviar solicitudes." });
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {

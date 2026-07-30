@@ -2,16 +2,16 @@
 
 Landing y formulario de solicitudes para Monterrey. El sitio envía la información y las fotografías a Google Sheets y Google Drive mediante Google Apps Script.
 
+Sitio en producción: <https://arbol.digitalizados.co> (Next.js 16 en Vercel).
+
 ## Configurar Google Sheets y Drive
 
 1. Crea una hoja de cálculo nueva en Google Sheets.
-2. Renombra la primera pestaña como `Solicitudes`.
-3. En la fila 1 pega, en este orden, los encabezados:
+2. Copia el ID de la hoja desde su URL: es el texto entre `/d/` y `/edit`.
+3. Crea en Google Drive una carpeta para las fotografías.
+4. Copia el ID de la carpeta desde su URL: es el texto que aparece después de `/folders/`.
 
-   `Folio`, `Fecha y hora`, `Nombre completo`, `WhatsApp`, `Correo electrónico`, `Dirección y colonia`, `Situación de la vivienda`, `Detalle "otra situación"`, `Tiene espacio de tierra`, `Largo (m)`, `Ancho (m)`, `Área estimada (m²)`, `Instalaciones cercanas`, `Detalle de instalaciones`, `Distancia a bardas y construcciones`, `Enlaces a fotografías`, `Carpeta de Drive`, `Acceso a agua y compromiso de riego`, `Motivación`, `Acepta visita de validación`, `Autorización de imagen`, `Acepta aviso de privacidad`, `Estatus`, `Notas internas`.
-4. Copia el ID de la hoja desde su URL: es el texto entre `/d/` y `/edit`.
-5. Crea en Google Drive una carpeta para las fotografías.
-6. Copia el ID de la carpeta desde su URL: es el texto que aparece después de `/folders/`.
+No hace falta escribir los encabezados a mano: la función `configurarHoja()` del Apps Script crea la pestaña `Solicitudes` y sus 24 columnas.
 
 ## Configurar Apps Script
 
@@ -24,12 +24,15 @@ Landing y formulario de solicitudes para Monterrey. El sitio envía la informaci
    - `CORREO_EQUIPO` por el correo que recibirá notificaciones.
    - `ENVIAR_CORREOS` por `true` si quieres activar confirmaciones y notificaciones.
 4. Guarda el proyecto.
-5. Selecciona **Implementar → Nueva implementación**.
-6. Elige **Aplicación web**.
-7. En **Ejecutar como**, elige **Yo**.
-8. En **Quién tiene acceso**, elige **Cualquier usuario**.
-9. Pulsa **Implementar** y autoriza los permisos solicitados.
-10. Copia la URL de la aplicación web que termina en `/exec`.
+5. Selecciona la función `configurarHoja` y pulsa **Ejecutar**. Autoriza los permisos de Sheets y Drive. Esto prepara la pestaña con sus encabezados.
+6. Selecciona **Implementar → Nueva implementación**.
+7. Elige **Aplicación web**.
+8. En **Ejecutar como**, elige **Yo**.
+9. En **Quién tiene acceso**, elige **Cualquier usuario**.
+10. Pulsa **Implementar** y copia la URL de la aplicación web que termina en `/exec`.
+11. Abre esa URL en el navegador: debe responder `{"ok":true,...}`.
+
+> Cada vez que cambies el código, usa **Implementar → Gestionar implementaciones → Editar → Versión: nueva** para que la misma URL sirva la versión actualizada.
 
 ## Conectar el sitio
 
@@ -47,8 +50,26 @@ Landing y formulario de solicitudes para Monterrey. El sitio envía la informaci
 
 ## Desarrollo
 
-- `npm run dev`: abre el sitio local.
+Requiere Node.js 20.9 o superior.
+
+- `npm install`: instala dependencias.
+- `npm run dev`: abre el sitio local en <http://localhost:3000>.
 - `npm run build`: valida la versión de producción.
+- `npm run lint`: revisa el código.
+
+## Despliegue en Vercel
+
+La variable `NEXT_PUBLIC_APPS_SCRIPT_URL` se inyecta en el bundle del navegador durante el build, así que debe existir en Vercel **antes** de compilar y cualquier cambio exige un nuevo despliegue.
+
+1. `vercel link` para asociar la carpeta al proyecto.
+2. Carga la variable en los tres entornos:
+
+   ```bash
+   vercel env add NEXT_PUBLIC_APPS_SCRIPT_URL production
+   ```
+
+3. `vercel --prod` para publicar.
+4. El dominio `arbol.digitalizados.co` se administra desde **Settings → Domains** del proyecto.
 
 ## Antes de publicar
 
