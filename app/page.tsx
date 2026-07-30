@@ -34,14 +34,10 @@ export default function Home() {
             <p className="hero-copy">Digitalizados planta un árbol en tu casa en Monterrey. Tú lo adoptas y lo cuidas.</p>
             <a className="primary-cta" href="#solicitud">Solicitar mi árbol <span aria-hidden="true">↘</span></a>
           </div>
-          <div className="system-tree" aria-label="Diagrama de un árbol formado por nodos">
-            <i className="trunk" /><i className="branch b1" /><i className="branch b2" />
-            <i className="branch b3" /><i className="branch b4" />
-            {[1,2,3,4,5,6,7].map(n => <b className={`node n${n}`} key={n} />)}
-            <span>ACCIÓN CONCRETA<br />/ IMPACTO DURADERO</span>
+          <div className="extracted-tree" role="img" aria-label="Árbol tecnológico formado por circuitos, ramas y nodos">
+            <img src="/hero-tree-v2.png" alt="" aria-hidden="true" />
           </div>
         </div>
-        <div className="hero-data"><span>25.6866° N</span><span>100.3161° W</span><span>ÁRBOL_01</span></div>
       </section>
 
       <section className="section manifesto" id="por-que">
@@ -50,7 +46,7 @@ export default function Home() {
           <h2>La otra mitad de la conversación tecnológica.</h2>
           <p>Cubrimos IA, chips, data centers y automatización todos los días. Esa infraestructura consume energía y agua. En México —de Querétaro a Nuevo León— ya es una conversación real.</p>
           <p>No es una postura anti-tecnología. Es reconocer el sistema completo: la innovación y el planeta que la sostiene.</p>
-          <p>Un árbol en una casa de Monterrey no resuelve el problema. Sí es una acción concreta, verificable y capaz de durar décadas.</p>
+          <p>Plantar un árbol no resolverá por sí solo el calor ni el estrés hídrico de Monterrey. Pero sí crea sombra, mejora el entorno y convierte una intención en un compromiso que puede durar décadas.</p>
           <p>Aquí el calor extremo, la poca sombra urbana y las sequías recientes no son abstracciones. Por eso empezamos local.</p>
         </div>
       </section>
@@ -99,10 +95,7 @@ export default function Home() {
       <footer>
         <img src="/digitalizados-logo.png" alt="Digitalizados" className="logo" />
         <p>Tecnología y negocios de LATAM. Una acción local por el lugar que sostiene todo lo demás.</p>
-        <nav aria-label="Enlaces de pie de página">
-          {/* TODO(Digitalizados): sustituir por las URLs oficiales de redes y privacidad. */}
-          <a href="https://digitalizados.co">Sitio</a><a href="#privacidad">Aviso de privacidad</a><span>@Digitalizados</span>
-        </nav>
+        <p className="footer-signature">Una iniciativa de <strong>DIGI</strong> y <strong>Digitalizados</strong></p>
       </footer>
       {/* Analítica: insertar aquí el script elegido por Digitalizados antes de publicar. */}
     </main>
