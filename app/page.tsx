@@ -70,7 +70,7 @@ export default function Home() {
         <div className="section-label">04 / SOLICITUD</div>
         <div className="form-intro">
           <h2>Adopta un árbol.</h2>
-          <p>Completar la solicitud toma algunos minutos. Ten listas entre 3 y 6 fotos claras del espacio.</p>
+          <p>Completar la solicitud toma algunos minutos. Ten lista al menos una foto clara del espacio.</p>
         </div>
         <AdoptionForm />
       </section>

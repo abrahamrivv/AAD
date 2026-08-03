@@ -37,7 +37,7 @@ export function AdoptionForm() {
     [], ["agua","motivacion"], ["visita","imagen","privacidad"]
   ];
   const validate = () => {
-    if (step === 2 && photos.length < 3) return "Adjunta al menos 3 fotografías para continuar.";
+    if (step === 2 && photos.length < 1) return "Adjunta al menos 1 fotografía para continuar.";
     if (requiredByStep[step].some(k => !data[k])) return "Completa los campos requeridos de este paso.";
     if (step === 0 && !/^\d{10}$/.test(String(data.whatsapp))) return "El WhatsApp debe tener 10 dígitos.";
     if (step === 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.correo))) return "Ingresa un correo electrónico válido.";
@@ -113,8 +113,8 @@ export function AdoptionForm() {
       <div className="question"><p>¿Sabes si hay tuberías, cableado, cisternas o registros cerca?</p>{radio("instalaciones","no","Sé que no existen instalaciones cercanas")}{radio("instalaciones","si","Sí existen instalaciones cercanas")}{radio("instalaciones","no_se","No estoy seguro")}{data.instalaciones==="si"&&<label>¿Cuáles y a qué distancia?<input name="detalleInstalaciones" value={String(data.detalleInstalaciones)} onChange={input}/></label>}</div>
       <label>¿El espacio está alejado de bardas, construcciones, cables y otras instalaciones?<textarea name="distancias" value={String(data.distancias)} onChange={input}/><small>Explica brevemente si existe algún elemento cercano.</small></label>
     </fieldset>}
-    {step===2 && <fieldset><legend>Evidencia</legend><p>Adjunta al menos tres fotografías claras del lugar.</p><p className="help">Incluye una del suelo, una vista amplia y otra donde se vean bardas, cables u obstáculos.</p>
-      <label className="upload">Tomar o elegir fotografías<input type="file" accept="image/jpeg,image/png,image/webp,image/heic" capture="environment" multiple onChange={selectPhotos}/></label>
+    {step===2 && <fieldset><legend>Evidencia</legend><p>Adjunta al menos una fotografía clara del lugar.</p><p className="help">Procura que se vean el suelo, el espacio disponible y cualquier barda, cable u obstáculo cercano. Puedes seleccionar hasta 6 imágenes.</p>
+      <label className="upload">Elegir fotos de mi galería<input type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple onChange={selectPhotos}/></label>
       <div className="previews">{photos.map((p,i)=><figure key={p.name+i}><img src={p.preview} alt={`Vista previa ${i+1}`} /><button type="button" onClick={()=>setPhotos(v=>v.filter((_,x)=>x!==i))}>Quitar</button></figure>)}</div><small>{photos.length}/6 fotografías</small>
     </fieldset>}
     {step===3 && <fieldset><legend>Compromiso</legend>

@@ -110,7 +110,7 @@ function validar_(d) {
   const obligatorios = ["nombre","whatsapp","correo","direccion","vivienda","tierra","largo","ancho","instalaciones","distancias","agua","motivacion","visita","imagen"];
   obligatorios.forEach(function(k) { if (!d[k]) throw new Error("Falta el campo: " + k); });
   if (!/^\d{10}$/.test(String(d.whatsapp))) throw new Error("WhatsApp inválido.");
-  if (!d.fotos || d.fotos.length < 3 || d.fotos.length > 6) throw new Error("Se requieren entre 3 y 6 fotografías.");
+  if (!d.fotos || d.fotos.length < 1 || d.fotos.length > 6) throw new Error("Se requieren entre 1 y 6 fotografías.");
   if (d.privacidad !== true) throw new Error("No se aceptó el aviso de privacidad.");
 }
 

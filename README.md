@@ -42,7 +42,7 @@ No hace falta escribir los encabezados a mano: la función `configurarHoja()` de
    `NEXT_PUBLIC_APPS_SCRIPT_URL=https://script.google.com/macros/s/TU_ID/exec`
 
 3. Reinicia el sitio si ya estaba abierto.
-4. Envía una solicitud de prueba con tres fotografías y confirma que:
+4. Envía una solicitud de prueba con al menos una fotografía y confirma que:
    - se creó una fila en la hoja;
    - se creó una subcarpeta `Folio - Nombre`;
    - los enlaces de fotografías abren correctamente;
